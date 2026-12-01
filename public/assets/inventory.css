@@ -1,0 +1,264 @@
+/**
+ * Inventory Prototype — supplementary styles
+ * Builds on the tokens already defined in dashboard.css (--primary,
+ * --success, --warning, --danger, --radius-lg, --shadow-md, etc.)
+ * rather than redefining a new palette.
+ */
+
+body {
+    background-color: var(--bg-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Top navigation ---------- */
+.co-navbar {
+    background: linear-gradient(135deg, var(--primary), #16296b);
+    box-shadow: var(--shadow-md);
+    padding: 0.65rem 0;
+}
+
+.co-brand {
+    color: #fff !important;
+    font-weight: 800;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    letter-spacing: -0.2px;
+}
+
+.co-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.15);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.6rem;
+    font-size: 0.95rem;
+}
+
+.co-nav-link {
+    color: rgba(255,255,255,0.75) !important;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+}
+
+.co-nav-link:hover { color: #fff !important; background: rgba(255,255,255,0.08); }
+.co-nav-link.active { color: #fff !important; background: rgba(255,255,255,0.16); }
+
+.co-user { display: flex; align-items: center; gap: 0.6rem; }
+
+.co-user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.co-user-name { color: #fff; font-size: 0.82rem; font-weight: 700; line-height: 1.1; }
+.co-user-role { color: rgba(255,255,255,0.65); font-size: 0.72rem; }
+
+/* ---------- Page heading ---------- */
+.co-page-header { margin-bottom: 1.5rem; }
+.co-page-title { font-size: 1.4rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.3px; margin-bottom: 0.15rem; }
+.co-page-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0; }
+
+/* ---------- Toolbar (search / filter row) ---------- */
+.co-toolbar {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    padding: 0.9rem 1rem;
+}
+
+.co-toolbar .form-control,
+.co-toolbar .form-select {
+    border-color: var(--border-color);
+    font-size: 0.875rem;
+}
+
+.co-toolbar .input-group-text {
+    background: #fff;
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+/* ---------- Badges: category / stock / expiry ---------- */
+.co-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+}
+
+.co-badge-cat { background: var(--primary-light); color: var(--primary); border-color: #c7d2fe; }
+
+.co-stock-ok { background: var(--success-light); color: var(--success); border-color: #a7f3d0; }
+.co-stock-low { background: var(--danger-light); color: var(--danger); border-color: #fecaca; }
+
+.co-expiry-ok { color: var(--text-muted); }
+.co-expiry-soon { background: var(--warning-light); color: var(--warning); border-color: #fcd34d; }
+.co-expiry-expired { background: var(--danger-light); color: var(--danger); border-color: #fecaca; }
+.co-expiry-none { color: #94a3b8; }
+
+.co-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.co-dot-ok { background: var(--success); }
+.co-dot-low { background: var(--danger); }
+
+/* ---------- Table tweaks ---------- */
+.co-table thead th {
+    cursor: pointer;
+    user-select: none;
+}
+.co-table thead th i.fa-sort,
+.co-table thead th i.fa-sort-up,
+.co-table thead th i.fa-sort-down {
+    color: #cbd5e1;
+    font-size: 0.7rem;
+    margin-left: 4px;
+}
+.co-table tbody tr.co-row-flagged { background: #fffdf7; }
+.co-chem-name { font-weight: 700; color: var(--text-main); }
+.co-chem-sub { font-size: 0.76rem; color: var(--text-muted); }
+
+/* ---------- Forms ---------- */
+.co-form-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.co-form-card .card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.1rem 1.5rem;
+}
+
+.co-form-card .card-header h5 {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin-bottom: 0.15rem;
+}
+
+.co-form-card .card-header p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+.co-form-card .card-body { padding: 1.5rem; }
+
+.form-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.3rem;
+}
+
+.form-label .text-danger { font-weight: 700; }
+
+.form-control, .form-select {
+    border-color: var(--border-color);
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-text { font-size: 0.78rem; }
+
+.co-section-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* ---------- Balance preview strip on usage form ---------- */
+.co-balance-strip {
+    background: var(--primary-light);
+    border: 1px solid #c7d2fe;
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1.1rem;
+}
+.co-balance-strip .co-balance-value { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+
+/* ---------- Detail page ---------- */
+.co-detail-hero {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    padding: 1.75rem;
+}
+
+.co-detail-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.co-stat {
+    text-align: center;
+    padding: 0.75rem 0.5rem;
+}
+.co-stat-value { font-size: 1.3rem; font-weight: 900; color: var(--text-main); line-height: 1.1; }
+.co-stat-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+
+.co-tab-nav .nav-link {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    padding: 0.7rem 1rem;
+    border-radius: 0;
+}
+.co-tab-nav .nav-link.active {
+    color: var(--secondary);
+    background: transparent;
+    border-bottom-color: var(--secondary);
+}
+
+.co-empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-muted);
+}
+.co-empty-state i { font-size: 1.8rem; color: #cbd5e1; margin-bottom: 0.6rem; display: block; }
+
+@media (max-width: 768px) {
+    .co-form-card .card-body { padding: 1.1rem; }
+}

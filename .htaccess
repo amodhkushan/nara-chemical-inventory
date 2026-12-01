@@ -1,0 +1,34 @@
+# Chemical Inventory - Apache hardening (same rules as the LIMS .htaccess, plus the folders this app has).
+# Only Controllers/ (AJAX endpoints; auth + CSRF are enforced in PHP) and public/ are meant to be requested directly.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # internal code, configuration, database scripts and tests are never served
+    RewriteRule ^(Config|Models|Helpers|Services|Middleware|Views|Templates|database|tests|logs|vendor)(/|$) - [F,L,NC]
+    # nothing hidden (.git, .env, .htpasswd ...)
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>
+
+# sensitive file types (SQL dumps, logs, docs, launch scripts, env/composer files)
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(env|log|sql|md|json|lock|bat|sh|ini|bak|dist|yml|yaml)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(env|log|sql|md|json|lock|bat|sh|ini|bak|dist|yml|yaml)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Security headers (the app shell also sends a Content-Security-Policy from PHP)
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+</IfModule>
