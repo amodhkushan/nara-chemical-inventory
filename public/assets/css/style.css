@@ -1,0 +1,193 @@
+/* assets/css/style.css */
+
+/* Root Variables */
+:root {
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 0px;
+  --primary-blue: #1e3a8a;
+  --primary-blue-light: #3b82f6;
+  --primary-blue-dark: #1e40af;
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ======================================
+   LAYOUT - SIDEBAR + CONTENT WRAPPER
+   ====================================== */
+
+/* Page Content Wrapper - sits to the right of the sidebar on desktop */
+#page-content-wrapper {
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  min-height: 100vh;
+  transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+/* Gradient utility used by sidebar */
+.bg-gradient-primary {
+  background: linear-gradient(180deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+}
+
+/* Main content scroll */
+main::-webkit-scrollbar { width: 8px; }
+main::-webkit-scrollbar-track { background: #f1f1f1; }
+main::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+main::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* ======================================
+   RESPONSIVE BREAKPOINTS
+   ====================================== */
+
+/* Mobile & Tablet: content fills full width, sidebar is off-canvas */
+@media (max-width: 991.98px) {
+  #page-content-wrapper {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Desktop: when sidebar is collapsed, content fills full width */
+@media (min-width: 992px) {
+  body.sidebar-collapsed #page-content-wrapper {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* Form Styles */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-blue-light);
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+/* Alert Box Styles */
+.alert-custom {
+  border-left: 4px solid;
+  border-radius: 0.5rem;
+}
+
+.alert-custom.alert-warning {
+  border-left-color: #f59e0b;
+}
+
+.alert-custom.alert-info {
+  border-left-color: #3b82f6;
+}
+
+.alert-custom.alert-success {
+  border-left-color: #10b981;
+}
+
+.alert-custom.alert-danger {
+  border-left-color: #ef4444;
+}
+
+/* Utility Classes */
+.text-truncate-2 {
+  display: -webkit-box;
+
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hover-shadow:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.2s;
+}
+
+/* Loading Spinner */
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Print Styles */
+@media print {
+  .sidebar,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  #page-content-wrapper {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* =========================================================================
+   Tailwind CDN removed — utility class replacements
+   These cover the few Tailwind-only classes that were used across the app.
+   ========================================================================= */
+
+/* opacity background (replaces tailwind bg-opacity-10) */
+.bg-opacity-10 { --tw-bg-opacity: 0.1; }
+.bg-white.bg-opacity-10 { background-color: rgba(255, 255, 255, 0.1) !important; }
+
+/* Emerald / Green palette (test-report.php) */
+.text-emerald-600 { color: #059669; }
+.text-emerald-700 { color: #047857; }
+.bg-emerald-50  { background-color: #ecfdf5; }
+.border-emerald-100 { border-color: #a7f3d0; }
+.btn-emerald-600 {
+  background-color: #059669;
+  border-color: #059669;
+  color: #fff;
+}
+.btn-emerald-600:hover {
+  background-color: #047857;
+  border-color: #047857;
+  color: #fff;
+}
+
+/* Slate palette (test-report.php) */
+.text-slate-500 { color: #64748b; }
+.text-slate-700 { color: #334155; }
+.btn-outline-slate {
+  color: #334155;
+  border-color: #cbd5e1;
+  background-color: transparent;
+}
+.btn-outline-slate:hover {
+  color: #334155;
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Tailwind-compat utilities (kept local after removing the Play CDN) */
+.text-gray-800 { color: #1f2937; }
+.border-dashed { border-style: dashed; }
+.cursor-pointer { cursor: pointer; }
